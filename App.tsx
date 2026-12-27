@@ -4,7 +4,7 @@ import Navbar from './components/Navbar';
 import Viewfinder from './components/Viewfinder';
 import ProjectCard from './components/ProjectCard';
 import GameBoyProjets from './components/GameBoyProjets';
-import { RECHERCHE, EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS } from './constants';
+import { RECHERCHE, EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS, OUTIL_OPEN_SOURCE } from './constants';
 
 const SectionHeader = ({ subtitle, title }: { subtitle: string, title: string }) => (
   <div className="mb-12 text-left">
@@ -144,8 +144,8 @@ const App: React.FC = () => {
               {RECHERCHE.diplome}, je cherche un <span className="text-[var(--text-primary)] font-medium">{RECHERCHE.poste}</span>. {RECHERCHE.disponibilite}.
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-4">
-              <a href="#contact" className={`bg-[var(--accent)] text-white ${buttonMainStyles}`}>
-                Me contacter
+              <a href="#projects" className={`bg-[var(--accent)] text-white ${buttonMainStyles}`}>
+                Voir mes projets
               </a>
               <a 
                 href={CV_URL} 
@@ -157,6 +157,9 @@ const App: React.FC = () => {
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
+              </a>
+              <a href="#contact" className="self-center px-3 py-4 font-bold text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--accent)] decoration-2 hover:text-[var(--accent)] transition-colors">
+                Me contacter
               </a>
             </div>
           </div>
@@ -180,6 +183,22 @@ const App: React.FC = () => {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+
+          <a
+            href={OUTIL_OPEN_SOURCE.lien}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`group mt-6 lg:mt-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-10 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 md:p-7 shadow-xl ${cardHoverStyles}`}
+          >
+            <div className="flex-1">
+              <span className="block text-[var(--accent)] font-mono text-[11px] font-bold uppercase tracking-widest mb-1.5">{OUTIL_OPEN_SOURCE.categorie}</span>
+              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-[var(--text-primary)] mb-2">{OUTIL_OPEN_SOURCE.titre}</h3>
+              <p className="text-[var(--text-secondary)] leading-relaxed">{OUTIL_OPEN_SOURCE.description}</p>
+            </div>
+            <span className="shrink-0 self-start md:self-center px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border border-[var(--border-color)] text-[var(--text-primary)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
+              Voir sur GitHub
+            </span>
+          </a>
         </div>
       </section>
 
@@ -279,7 +298,7 @@ const App: React.FC = () => {
                   <div className="relative z-10 transition-transform duration-500 md:group-hover:-translate-y-2">
                     <div className="text-3xl mb-3 transform md:group-hover:scale-110 transition-transform duration-300 inline-block">{passion.emoji}</div>
                     <h4 className="font-bold text-[var(--text-primary)] text-lg mb-1">{passion.title}</h4>
-                    <p className="text-[10px] text-[var(--text-secondary)] leading-tight md:group-hover:text-[var(--text-primary)] transition-colors">{passion.desc}</p>
+                    <p className="text-sm text-[var(--text-secondary)] leading-snug md:group-hover:text-[var(--text-primary)] transition-colors">{passion.desc}</p>
                   </div>
                 </div>
               ))}

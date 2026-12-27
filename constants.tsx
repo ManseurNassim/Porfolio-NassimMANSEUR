@@ -117,6 +117,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   }
 ];
 
+// Outil sans interface à filmer : présenté dans un encadré sous les projets
+export const OUTIL_OPEN_SOURCE = {
+  titre: "Blind Redesign",
+  categorie: "Outil open source pour Claude Code · 2026",
+  description: "« Si je recommençais ce projet aujourd'hui, je ferais pareil ? » L'outil fait reconcevoir un projet par une IA qui n'a pas vu le code, compare avec l'existant et ne propose un changement que s'il est prouvé.",
+  lien: "https://github.com/ManseurNassim/blind-redesign"
+};
+
 export const PROJECTS: Project[] = [
   {
     id: 1,
@@ -138,13 +146,13 @@ export const PROJECTS: Project[] = [
   {
     id: 2,
     title: "F1 Post-Race DataBrief",
-    category: "Pipeline Data & IA · Projet perso 2026",
-    pitch: "Pipeline qui croise télémétrie et presse après chaque Grand Prix pour générer un débrief par IA.",
-    problem: "Après un Grand Prix, l'information est dispersée entre télémétrie brute et articles de presse. Ce pipeline les croise automatiquement et produit un débrief synthétique généré par IA.",
+    category: "Pipeline de données · Projet perso 2026",
+    pitch: "Le débrief d'un Grand Prix, écrit à partir des données de course et sans rien inventer.",
+    problem: "Après un Grand Prix, l'information est dispersée entre télémétrie brute et articles de presse. Ce pipeline les rassemble et rédige un débrief où chaque phrase vient d'une donnée vérifiable.",
     highlights: [
-      "Extraction télémétrique FastF1 (résultats, stratégies pneus) et ingestion de flux RSS de presse.",
-      "API FastAPI (ETL + synthèse par LLM), orchestrée par n8n le dimanche soir.",
-      "Tableau de bord Streamlit / Plotly, 3 services sous Docker Compose et 16 tests Pytest."
+      "Collecte des résultats, stratégies pneus et classements (FastF1, Jolpica) et de la presse par flux RSS.",
+      "API FastAPI : l'IA est facultative et ne fait que reformuler ; un texte avec un chiffre absent des données est refusé.",
+      "Tableau de bord Streamlit / Plotly, 3 services sous Docker Compose, planification n8n et 32 tests Pytest."
     ],
     image: "/projets/f1-databrief.jpg",
     video: "/projets/f1-databrief.webm",
