@@ -1,6 +1,6 @@
 # Portfolio de Nassim Manseur
 
-Un portfolio interactif moderne, conçu pour présenter mes projets, mes expériences et mon parcours en tant qu'étudiant en informatique. Le site propose une expérience utilisateur soignée avec un thème sombre/clair, des animations fluides et un design épuré, pensé pour mettre en avant mes compétences.
+Un portfolio interactif moderne, conçu pour présenter mes projets, mes expériences et mon parcours de développeur junior. Le site propose une expérience utilisateur soignée avec un thème sombre/clair, des animations fluides et un design épuré, pensé pour mettre en avant mes compétences.
 
 ## Fonctionnalités Principales
 

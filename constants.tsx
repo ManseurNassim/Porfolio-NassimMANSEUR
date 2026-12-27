@@ -2,13 +2,21 @@ import { Project, Experience, Education, SkillGroup } from './types';
 
 // Centralisation des images pour modification facile
 export const IMAGES = {
-  portrait: "/Nassim.jpg",
+  portrait: "/Nassim.webp",
   passions: {
-    chess: "/echecs.png",
-    f1: "/formule1.png",
+    chess: "/echecs.webp",
+    f1: "/formule1.webp",
     photography: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop",
     gaming: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop"
   }
+};
+
+// Ce que je cherche : affiché à l'accueil. Au changement, revoir aussi index.html et le CV.
+export const RECHERCHE = {
+  metier: "Développeur junior · Web, logiciel & data",
+  diplome: "Diplômé d'un BUT Informatique (Bac+3)",
+  poste: "poste de développeur ou data junior",
+  disponibilite: "Disponible immédiatement, en Île-de-France et Hauts-de-France"
 };
 
 export const CV_URL = "/CV_NASSIM_MANSEUR.pdf";
@@ -41,7 +49,7 @@ export const EXPERIENCES: Experience[] = [
   },
   {
     date: "Janvier 2024 - Mars 2024",
-    title: "Stagiaire en Informatique",
+    title: "Technicien Automatisation et Réseaux (Stage)",
     company: "NTI Solutions · Intégrateur IT & sûreté",
     location: "Beauvais",
     description: [
@@ -53,16 +61,16 @@ export const EXPERIENCES: Experience[] = [
 
 export const EDUCATION: Education[] = [
   {
-    date: "Sept. 2026 - 2029",
-    title: "Cycle Ingénieur en Informatique",
-    institution: "ESIEA · Paris",
-    description: "Majeure Intelligence Artificielle & Data Science. Alternance de 36 mois, rythme 2 semaines école / 2 semaines entreprise."
-  },
-  {
     date: "2022 - 2025",
-    title: "BUT Informatique · Réalisation d'applications",
+    title: "BUT Informatique (Bac+3) · Réalisation d'applications",
     institution: "IUT Sorbonne Paris Nord · Villetaneuse",
     description: "Conception de bases de données SQL et NoSQL, statistiques et probabilités, programmation orientée objet (Java, Python) en Agile, avec tests unitaires et de validation."
+  },
+  {
+    date: "Sept. 2026 - Nov. 2026",
+    title: "Cycle ingénieur en informatique",
+    institution: "ESIEA · Paris",
+    description: "Cursus en alternance commencé en septembre 2026, arrêté faute de contrat."
   }
 ];
 
@@ -71,35 +79,34 @@ export const SKILL_GROUPS: SkillGroup[] = [
     category: "Langages",
     skills: [
       { name: "Python" }, { name: "SQL" }, { name: "TypeScript" }, { name: "JavaScript" },
-      { name: "Java" }, { name: "PHP" }, { name: "PowerShell" }, { name: "HTML5 / CSS3" }, { name: "VBA" }
+      { name: "Java" }, { name: "PowerShell" }, { name: "HTML5 / CSS3" }
+    ]
+  },
+  {
+    category: "Web & API",
+    skills: [
+      { name: "React" }, { name: "Angular" }, { name: "Vue.js" },
+      { name: "Node.js / Express" }, { name: "FastAPI" }, { name: "API REST" }
     ]
   },
   {
     category: "Données & IA",
     skills: [
-      { name: "PostgreSQL" }, { name: "MySQL" }, { name: "MongoDB Atlas" }, { name: "Mongoose" },
-      { name: "Redis" }, { name: "Pandas" }, { name: "Statistiques" }, { name: "Pipelines de données" }
+      { name: "Pandas" }, { name: "PostgreSQL" }, { name: "SQLite" }, { name: "MongoDB" },
+      { name: "Pipelines de données" }, { name: "Streamlit" }, { name: "API LLM (OpenAI, Gemini)" }
     ]
   },
   {
-    category: "Web",
+    category: "DevOps & Qualité",
     skills: [
-      { name: "Node.js / Express" }, { name: "API REST" }, { name: "React" },
-      { name: "Vue.js" }, { name: "Angular" }, { name: "Architecture MVC" }
-    ]
-  },
-  {
-    category: "DevOps & Sécurité",
-    skills: [
-      { name: "Docker" }, { name: "Git" }, { name: "Linux" }, { name: "CI/CD" },
-      { name: "JWT / bcrypt" }, { name: "CORS" }, { name: "OWASP" }
+      { name: "Docker" }, { name: "Git" }, { name: "GitHub Actions" }, { name: "Linux" },
+      { name: "Pytest / tests unitaires" }, { name: "JWT / bcrypt" }
     ]
   },
   {
     category: "Méthodes & Outils",
     skills: [
-      { name: "Agile / Scrum" }, { name: "Tests unitaires" }, { name: "Figma" },
-      { name: "VS Code" }, { name: "IntelliJ IDEA" }, { name: "Android Studio" }
+      { name: "Agile / Scrum" }, { name: "Figma" }, { name: "VS Code" }
     ]
   },
   {
@@ -119,8 +126,8 @@ export const PROJECTS: Project[] = [
     problem: "Les données de Formule 1 sont éparpillées entre plusieurs API et se lisent mal en tableaux. F1 Atlas les rassemble sur un globe 3D interactif : on clique sur un circuit pour voir tracé, résultats, records et positions tour par tour.",
     highlights: [
       "Pipeline Python qui agrège Jolpica-F1 (ex-Ergast), OpenF1 et les tracés de circuits.",
-      "Mise à jour automatique chaque matin par GitHub Actions, republication sur Vercel.",
-      "Replay animé de chaque saison depuis 2020."
+      "Mise à jour automatique après chaque Grand Prix par GitHub Actions, republication sur Vercel.",
+      "Replay animé de chaque saison depuis 2020, site en français et en anglais."
     ],
     image: "/projets/f1-atlas.jpg",
     video: "/projets/f1-atlas.webm",
@@ -137,7 +144,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Extraction télémétrique FastF1 (résultats, stratégies pneus) et ingestion de flux RSS de presse.",
       "API FastAPI (ETL + synthèse par LLM), orchestrée par n8n le dimanche soir.",
-      "Tableau de bord Streamlit / Plotly et envoi vers Discord, le tout sous Docker Compose."
+      "Tableau de bord Streamlit / Plotly, 3 services sous Docker Compose et 16 tests Pytest."
     ],
     image: "/projets/f1-databrief.jpg",
     video: "/projets/f1-databrief.webm",

@@ -4,7 +4,7 @@ import Navbar from './components/Navbar';
 import Viewfinder from './components/Viewfinder';
 import ProjectCard from './components/ProjectCard';
 import GameBoyProjets from './components/GameBoyProjets';
-import { EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS } from './constants';
+import { RECHERCHE, EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS } from './constants';
 
 const SectionHeader = ({ subtitle, title }: { subtitle: string, title: string }) => (
   <div className="mb-12 text-left">
@@ -126,8 +126,8 @@ const App: React.FC = () => {
         {/* portrait Section */}
         <section id="home" className="min-h-screen flex items-center justify-center relative px-6 py-20 bg-gradient-to-b from-[var(--bg-primary)] to-[var(--bg-secondary)]">
           <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: `radial-gradient(circle at center, var(--accent) 0%, transparent 70%)` }}></div>
-          <div className={`${sectionInner} flex flex-col md:flex-row items-center gap-12 z-10 w-full`}>
-          <div className="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden border-4 border-[var(--accent)] opacity-95 shadow-2xl relative group shrink-0">
+          <div className={`${sectionInner} flex flex-col md:flex-row items-center gap-7 md:gap-12 z-10 w-full`}>
+          <div className="w-36 h-36 md:w-64 md:h-64 rounded-2xl overflow-hidden border-4 border-[var(--accent)] opacity-95 shadow-2xl relative group shrink-0">
             <img 
               src={IMAGES.portrait}
               alt="Nassim Manseur" 
@@ -136,12 +136,12 @@ const App: React.FC = () => {
             <div className="absolute inset-0 bg-[var(--accent)]/10 mix-blend-color group-hover:opacity-0 transition-opacity"></div>
           </div>
           <div className="text-center md:text-left flex-1">
-            <h2 className="text-[var(--accent)] font-mono text-sm tracking-widest mb-4 uppercase font-bold">Élève ingénieur · IA & Data Science</h2>
+            <h2 className="text-[var(--accent)] font-mono text-sm tracking-widest mb-4 uppercase font-bold">{RECHERCHE.metier}</h2>
             <h1 className="text-5xl md:text-7xl font-heading font-black mb-4 tracking-tighter leading-none">
               Nassim <span className="text-[var(--text-secondary)] block md:inline italic">Manseur</span>
             </h1>
-            <p className="text-xl md:text-2xl text-[var(--text-secondary)] font-light max-w-2xl mb-10 leading-relaxed">
-              Élève ingénieur à l'<span className="text-[var(--text-primary)] font-medium">ESIEA</span> en majeure <span className="text-[var(--text-primary)] font-medium">IA & Data Science</span>, après un BUT Informatique. Je recherche une <span className="text-[var(--text-primary)] font-medium">alternance de 36 mois</span> (2 semaines / 2 semaines) en Data, IA ou développement logiciel orienté données.
+            <p className="text-xl md:text-2xl text-[var(--text-secondary)] font-light max-w-2xl mb-7 md:mb-10 leading-relaxed">
+              {RECHERCHE.diplome}, je cherche un <span className="text-[var(--text-primary)] font-medium">{RECHERCHE.poste}</span>. {RECHERCHE.disponibilite}.
             </p>
             <div className="flex flex-wrap justify-center md:justify-start gap-4">
               <a href="#contact" className={`bg-[var(--accent)] text-white ${buttonMainStyles}`}>
