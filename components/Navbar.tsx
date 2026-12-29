@@ -1,15 +1,45 @@
 
 import React, { useState, useEffect } from 'react';
 import { CV_URL, LINKS } from '../constants';
+import { EmblemeVer } from './dune/Emblemes';
+import { TEXTES_DUNE } from './dune/textes';
+import { prechargerDune } from './dune/useModeDune';
 
 interface NavbarProps {
   isLightMode: boolean;
   toggleTheme: () => void;
   isMenuOpen: boolean;
   setIsMenuOpen: (isOpen: boolean) => void;
+  modeDune: boolean;
+  onBasculeDune: () => void;
+  sonActif: boolean;
+  onBasculeSon: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ isLightMode, toggleTheme, isMenuOpen, setIsMenuOpen }) => {
+const IconeTheme: React.FC<{ jour: boolean }> = ({ jour }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      d={jour
+        ? 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z'
+        : 'M12 3v1m0 18v1m9-9h1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.243 17.243l.707.707M7.757 7.757l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z'}
+    />
+  </svg>
+);
+
+const IconeSon: React.FC<{ actif: boolean }> = ({ actif }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+    <path d={actif ? 'M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12' : 'M17 9.5l5 5M22 9.5l-5 5'} />
+  </svg>
+);
+
+/** Survol ou focus : l'univers Dune commence à se charger avant le clic */
+const precharger = () => { prechargerDune().catch(() => {}); };
+
+const Navbar: React.FC<NavbarProps> = ({ isLightMode, toggleTheme, isMenuOpen, setIsMenuOpen, modeDune, onBasculeDune, sonActif, onBasculeSon }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -41,6 +71,10 @@ const Navbar: React.FC<NavbarProps> = ({ isLightMode, toggleTheme, isMenuOpen, s
     }
   };
 
+  const libelleDune = modeDune ? TEXTES_DUNE.bouton.quitter : TEXTES_DUNE.bouton.activer;
+  const libelleSon = sonActif ? 'Couper le son' : 'Activer le son';
+  const styleRond = "p-2 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-primary)] hover:scale-110 transition-transform";
+
   return (
     <nav className={`fixed top-0 w-full z-[60] py-4 transition-all duration-300 ${scrolled ? 'bg-[var(--bg-primary)]/80' : 'bg-transparent'}`}
          style={{
@@ -58,7 +92,7 @@ const Navbar: React.FC<NavbarProps> = ({ isLightMode, toggleTheme, isMenuOpen, s
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex gap-8 items-center">
+        <div className="hidden md:flex gap-4 lg:gap-8 items-center">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
@@ -70,21 +104,28 @@ const Navbar: React.FC<NavbarProps> = ({ isLightMode, toggleTheme, isMenuOpen, s
             </a>
           ))}
           
-          <button 
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-primary)] hover:scale-110 transition-transform"
-            aria-label="Changer le thème"
-          >
-            {isLightMode ? (
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 18v1m9-9h1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.243 17.243l.707.707M7.757 7.757l.707.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
-              </svg>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={toggleTheme} className={styleRond} aria-label="Changer le thème">
+              <IconeTheme jour={isLightMode} />
+            </button>
+            <button
+              type="button"
+              onClick={onBasculeDune}
+              onPointerEnter={precharger}
+              onFocus={precharger}
+              className={styleRond}
+              aria-label={libelleDune}
+              aria-pressed={modeDune}
+              title={libelleDune}
+            >
+              <EmblemeVer className="h-6 w-6 -m-0.5" />
+            </button>
+            {modeDune && (
+              <button type="button" onClick={onBasculeSon} className={styleRond} aria-label={libelleSon} title={libelleSon}>
+                <IconeSon actif={sonActif} />
+              </button>
             )}
-          </button>
+          </div>
 
           <a 
             href={CV_URL} 
@@ -97,9 +138,17 @@ const Navbar: React.FC<NavbarProps> = ({ isLightMode, toggleTheme, isMenuOpen, s
         </div>
 
         {/* Mobile Toggle */}
-        <div className="flex items-center gap-4 md:hidden">
-          <button onClick={toggleTheme} className="p-2 text-[var(--text-primary)]" aria-label="Changer le thème">
-            {isLightMode ? '🌙' : '☀️'}
+        <div className="flex items-center gap-1 md:hidden">
+          {modeDune && (
+            <button type="button" onClick={onBasculeSon} className="p-3 text-[var(--text-primary)]" aria-label={libelleSon}>
+              <IconeSon actif={sonActif} />
+            </button>
+          )}
+          <button type="button" onClick={onBasculeDune} className="p-3 text-[var(--text-primary)]" aria-label={libelleDune} aria-pressed={modeDune}>
+            <EmblemeVer className="h-6 w-6 -m-0.5" />
+          </button>
+          <button type="button" onClick={toggleTheme} className="p-3 text-[var(--text-primary)]" aria-label="Changer le thème">
+            <IconeTheme jour={isLightMode} />
           </button>
           <button onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Ouvrir le menu" aria-expanded={isMenuOpen} className="p-2 hover:bg-[var(--bg-secondary)] rounded-lg transition-all">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[var(--text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">

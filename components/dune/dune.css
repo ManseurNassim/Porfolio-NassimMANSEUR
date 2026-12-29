@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Mode Dune. À importer après index.css : hors couche, ce fichier l'emporte
+   sur les utilitaires Tailwind. Tout est limité à body.dune-theme.
+   Police : Archivo, chasse 125 (Google Fonts).
+   ========================================================================== */
+
+/* ---------- Arrakis, la nuit ---------- */
+body.dune-theme {
+  --bg-primary: #100e17;
+  --bg-secondary: #1b1822;
+  --text-primary: #f0dfc2;
+  --text-secondary: #c2b096;
+  --accent: #e08a3c;
+  --accent-hover: #f0a45c;
+  --border-color: rgba(217, 168, 102, 0.2);
+
+  /* Texte posé sur l'épice : sombre la nuit, clair le jour */
+  --dune-sur-accent: #1c0f05;
+  --dune-alerte: #ff9d8a;
+
+  --dune-police: "Archivo", "Outfit", sans-serif;
+  --dune-titre-haut: #fbf0da;
+  --dune-titre-bas: #d3a469;
+  --dune-arete: rgba(243, 223, 185, 0.2);
+  --dune-arete-ombre: rgba(0, 0, 0, 0.55);
+  --dune-pierre: linear-gradient(155deg, rgba(243, 223, 185, 0.055), rgba(243, 223, 185, 0) 45%, rgba(0, 0, 0, 0.2));
+  --dune-portee: 0 22px 44px -22px rgba(0, 0, 0, 0.85);
+  --dune-lueur: 0 22px 50px -22px rgba(224, 138, 60, 0.45);
+  --dune-epice: linear-gradient(180deg, #eea257, #d67c2e);
+  --dune-creux: inset 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(243, 223, 185, 0.1);
+  --dune-astre: rgba(214, 205, 226, 0.12);
+  --dune-astre-bord: rgba(226, 218, 236, 0.34);
+  --dune-halo: rgba(150, 140, 200, 0.12);
+  --dune-crete-lumiere: rgba(226, 214, 226, 0.5);
+  --dune-crete-versant: rgba(178, 164, 200, 0.2);
+  --dune-crete-ombre: rgba(0, 0, 0, 0.5);
+  --dune-grain: url("./grain-nuit.webp");
+  --dune-strates: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='320'%3E%3Cpath d='M0,70.5 L50,71.0 L100,70.4 L150,69.2 L200,67.8 L250,66.6 L300,65.5 L350,64.5 L400,63.4 L450,62.1 L500,60.5 L550,58.9 L600,57.5 L650,56.6 L700,56.6 L750,57.4 L800,58.6 L850,59.8 L900,60.5 L950,60.1 L1000,58.4 L1050,55.7 L1100,52.4 L1150,49.4 L1200,47.4 L1250,47.1 L1300,48.6 L1350,51.9 L1400,56.3 L1450,61.1 L1500,65.4 L1550,68.7 L1600,70.5 V320 H0Z' fill='%23000' fill-opacity='0.09'/%3E%3Cpolyline points='0,70.5 50,71.0 100,70.4 150,69.2 200,67.8 250,66.6 300,65.5 350,64.5 400,63.4 450,62.1 500,60.5 550,58.9 600,57.5 650,56.6 700,56.6 750,57.4 800,58.6 850,59.8 900,60.5 950,60.1 1000,58.4 1050,55.7 1100,52.4 1150,49.4 1200,47.4 1250,47.1 1300,48.6 1350,51.9 1400,56.3 1450,61.1 1500,65.4 1550,68.7 1600,70.5' fill='none' stroke='%23d9a866' stroke-opacity='0.09'/%3E%3Cpath d='M0,104.9 L50,104.7 L100,102.7 L150,99.7 L200,97.0 L250,95.7 L300,96.4 L350,99.1 L400,103.5 L450,108.6 L500,113.5 L550,117.4 L600,120.1 L650,121.5 L700,122.0 L750,122.3 L800,122.4 L850,122.5 L900,122.1 L950,120.7 L1000,117.7 L1050,113.0 L1100,106.7 L1150,99.7 L1200,93.2 L1250,88.2 L1300,85.7 L1350,86.2 L1400,89.2 L1450,93.9 L1500,98.9 L1550,102.9 L1600,104.9 V320 H0Z' fill='%23000' fill-opacity='0.09'/%3E%3Cpolyline points='0,104.9 50,104.7 100,102.7 150,99.7 200,97.0 250,95.7 300,96.4 350,99.1 400,103.5 450,108.6 500,113.5 550,117.4 600,120.1 650,121.5 700,122.0 750,122.3 800,122.4 850,122.5 900,122.1 950,120.7 1000,117.7 1050,113.0 1100,106.7 1150,99.7 1200,93.2 1250,88.2 1300,85.7 1350,86.2 1400,89.2 1450,93.9 1500,98.9 1550,102.9 1600,104.9' fill='none' stroke='%23d9a866' stroke-opacity='0.09'/%3E%3Cpath d='M0,148.4 L50,153.2 L100,159.0 L150,164.5 L200,168.2 L250,169.2 L300,167.2 L350,162.7 L400,157.1 L450,151.7 L500,147.7 L550,145.9 L600,146.3 L650,148.1 L700,150.2 L750,151.6 L800,151.7 L850,150.2 L900,147.8 L950,145.3 L1000,143.7 L1050,143.6 L1100,145.2 L1150,147.9 L1200,150.8 L1250,152.9 L1300,153.5 L1350,152.3 L1400,149.8 L1450,147.2 L1500,145.5 L1550,145.8 L1600,148.4 V320 H0Z' fill='%23000' fill-opacity='0.09'/%3E%3Cpolyline points='0,148.4 50,153.2 100,159.0 150,164.5 200,168.2 250,169.2 300,167.2 350,162.7 400,157.1 450,151.7 500,147.7 550,145.9 600,146.3 650,148.1 700,150.2 750,151.6 800,151.7 850,150.2 900,147.8 950,145.3 1000,143.7 1050,143.6 1100,145.2 1150,147.9 1200,150.8 1250,152.9 1300,153.5 1350,152.3 1400,149.8 1450,147.2 1500,145.5 1550,145.8 1600,148.4' fill='none' stroke='%23d9a866' stroke-opacity='0.09'/%3E%3Cpath d='M0,202.1 L50,204.4 L100,207.5 L150,210.4 L200,212.0 L250,211.8 L300,209.8 L350,206.4 L400,202.6 L450,199.3 L500,197.0 L550,195.8 L600,195.3 L650,194.8 L700,193.4 L750,190.7 L800,186.8 L850,182.4 L900,178.5 L950,176.5 L1000,177.0 L1050,180.5 L1100,186.3 L1150,193.5 L1200,200.5 L1250,206.0 L1300,209.0 L1350,209.4 L1400,207.6 L1450,204.9 L1500,202.5 L1550,201.4 L1600,202.1 V320 H0Z' fill='%23000' fill-opacity='0.09'/%3E%3Cpolyline points='0,202.1 50,204.4 100,207.5 150,210.4 200,212.0 250,211.8 300,209.8 350,206.4 400,202.6 450,199.3 500,197.0 550,195.8 600,195.3 650,194.8 700,193.4 750,190.7 800,186.8 850,182.4 900,178.5 950,176.5 1000,177.0 1050,180.5 1100,186.3 1150,193.5 1200,200.5 1250,206.0 1300,209.0 1350,209.4 1400,207.6 1450,204.9 1500,202.5 1550,201.4 1600,202.1' fill='none' stroke='%23d9a866' stroke-opacity='0.09'/%3E%3Cpath d='M0,249.3 L50,251.2 L100,252.1 L150,252.4 L200,252.7 L250,253.4 L300,254.9 L350,257.2 L400,259.8 L450,261.6 L500,261.8 L550,259.6 L600,254.9 L650,248.1 L700,240.2 L750,232.6 L800,226.7 L850,223.3 L900,222.9 L950,225.0 L1000,228.9 L1050,233.2 L1100,237.0 L1150,239.4 L1200,240.2 L1250,240.0 L1300,239.3 L1350,238.9 L1400,239.5 L1450,241.3 L1500,243.8 L1550,246.8 L1600,249.3 V320 H0Z' fill='%23000' fill-opacity='0.09'/%3E%3Cpolyline points='0,249.3 50,251.2 100,252.1 150,252.4 200,252.7 250,253.4 300,254.9 350,257.2 400,259.8 450,261.6 500,261.8 550,259.6 600,254.9 650,248.1 700,240.2 750,232.6 800,226.7 850,223.3 900,222.9 950,225.0 1000,228.9 1050,233.2 1100,237.0 1150,239.4 1200,240.2 1250,240.0 1300,239.3 1350,238.9 1400,239.5 1450,241.3 1500,243.8 1550,246.8 1600,249.3' fill='none' stroke='%23d9a866' stroke-opacity='0.09'/%3E%3Cpath d='M0,293.2 L50,295.8 L100,297.8 L150,299.4 L200,301.0 L250,302.8 L300,304.7 L350,306.1 L400,306.4 L450,304.8 L500,301.0 L550,295.3 L600,288.5 L650,281.8 L700,276.4 L750,273.5 L800,273.6 L850,276.4 L900,281.1 L950,286.4 L1000,290.7 L1050,293.0 L1100,292.9 L1150,290.6 L1200,286.9 L1250,283.0 L1300,280.1 L1350,278.9 L1400,279.8 L1450,282.4 L1500,286.0 L1550,289.8 L1600,293.2 V320 H0Z' fill='%23000' fill-opacity='0.09'/%3E%3Cpolyline points='0,293.2 50,295.8 100,297.8 150,299.4 200,301.0 250,302.8 300,304.7 350,306.1 400,306.4 450,304.8 500,301.0 550,295.3 600,288.5 650,281.8 700,276.4 750,273.5 800,273.6 850,276.4 900,281.1 950,286.4 1000,290.7 1050,293.0 1100,292.9 1150,290.6 1200,286.9 1250,283.0 1300,280.1 1350,278.9 1400,279.8 1450,282.4 1500,286.0 1550,289.8 1600,293.2' fill='none' stroke='%23d9a866' stroke-opacity='0.09'/%3E%3C/svg%3E");
+  --dune-crete-titre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 13C44 12.500 74 7 98 .5C106 6 132 12.200 200 13V14H0Z'/%3E%3C/svg%3E");
+
+  /* Console : métal bruni, froid */
+  --gb-body: #4a4038;
+  --gb-body-light: #6d6053;
+  --gb-body-shade: #241e1b;
+  --gb-bezel: #14110f;
+  --gb-dpad: #17130f;
+  --gb-dpad-light: #4b4035;
+  --gb-btn: #d9782a;
+  --gb-btn-light: #ffc583;
+  --gb-btn-shade: #6b300c;
+  --gb-label: #f3dfb9;
+  --gb-pill: #8c7860;
+  --dune-metal-clair: rgba(255, 236, 204, 0.06);
+  --dune-metal-sombre: rgba(0, 0, 0, 0.13);
+}
+
+/* ---------- Arrakis, le jour ---------- */
+body.dune-theme.light-theme {
+  --bg-primary: #ecd9b8;
+  --bg-secondary: #e2caa1;
+  --text-primary: #2b1a0e;
+  --text-secondary: #5a3e27;
+  --accent: #853006;
+  --accent-hover: #6c2604;
+  --border-color: rgba(90, 50, 20, 0.26);
+
+  --dune-sur-accent: #fff3df;
+  --dune-alerte: #8e1616;
+
+  --dune-titre-haut: #2b1a0e;
+  --dune-titre-bas: #70340f;
+  --dune-arete: rgba(255, 249, 234, 0.85);
+  --dune-arete-ombre: rgba(96, 54, 22, 0.42);
+  --dune-pierre: linear-gradient(155deg, rgba(255, 246, 224, 0.42), rgba(255, 246, 224, 0) 50%, rgba(122, 69, 35, 0.09));
+  --dune-portee: 14px 22px 34px -20px rgba(88, 46, 16, 0.6);
+  --dune-lueur: 16px 26px 44px -20px rgba(143, 54, 8, 0.65);
+  --dune-epice: linear-gradient(180deg, #9c3b0b, #7c2c04);
+  --dune-creux: inset 0 2px 5px rgba(88, 46, 16, 0.3), inset 0 -1px 0 rgba(255, 249, 234, 0.8);
+  --dune-astre: rgba(255, 250, 236, 0.5);
+  --dune-astre-bord: rgba(255, 252, 244, 0.85);
+  --dune-halo: rgba(255, 240, 208, 0.45);
+  --dune-crete-lumiere: rgba(255, 248, 228, 0.85);
+  --dune-crete-versant: rgba(255, 247, 224, 0.4);
+  --dune-crete-ombre: rgba(122, 69, 35, 0.42);
+  --dune-grain: url("./grain-jour.webp");
+  --dune-strates: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='320'%3E%3Cpath d='M0,70.5 L50,71.0 L100,70.4 L150,69.2 L200,67.8 L250,66.6 L300,65.5 L350,64.5 L400,63.4 L450,62.1 L500,60.5 L550,58.9 L600,57.5 L650,56.6 L700,56.6 L750,57.4 L800,58.6 L850,59.8 L900,60.5 L950,60.1 L1000,58.4 L1050,55.7 L1100,52.4 L1150,49.4 L1200,47.4 L1250,47.1 L1300,48.6 L1350,51.9 L1400,56.3 L1450,61.1 L1500,65.4 L1550,68.7 L1600,70.5 V320 H0Z' fill='%237a4523' fill-opacity='0.045'/%3E%3Cpolyline points='0,70.5 50,71.0 100,70.4 150,69.2 200,67.8 250,66.6 300,65.5 350,64.5 400,63.4 450,62.1 500,60.5 550,58.9 600,57.5 650,56.6 700,56.6 750,57.4 800,58.6 850,59.8 900,60.5 950,60.1 1000,58.4 1050,55.7 1100,52.4 1150,49.4 1200,47.4 1250,47.1 1300,48.6 1350,51.9 1400,56.3 1450,61.1 1500,65.4 1550,68.7 1600,70.5' fill='none' stroke='%237a4523' stroke-opacity='0.16'/%3E%3Cpath d='M0,104.9 L50,104.7 L100,102.7 L150,99.7 L200,97.0 L250,95.7 L300,96.4 L350,99.1 L400,103.5 L450,108.6 L500,113.5 L550,117.4 L600,120.1 L650,121.5 L700,122.0 L750,122.3 L800,122.4 L850,122.5 L900,122.1 L950,120.7 L1000,117.7 L1050,113.0 L1100,106.7 L1150,99.7 L1200,93.2 L1250,88.2 L1300,85.7 L1350,86.2 L1400,89.2 L1450,93.9 L1500,98.9 L1550,102.9 L1600,104.9 V320 H0Z' fill='%237a4523' fill-opacity='0.045'/%3E%3Cpolyline points='0,104.9 50,104.7 100,102.7 150,99.7 200,97.0 250,95.7 300,96.4 350,99.1 400,103.5 450,108.6 500,113.5 550,117.4 600,120.1 650,121.5 700,122.0 750,122.3 800,122.4 850,122.5 900,122.1 950,120.7 1000,117.7 1050,113.0 1100,106.7 1150,99.7 1200,93.2 1250,88.2 1300,85.7 1350,86.2 1400,89.2 1450,93.9 1500,98.9 1550,102.9 1600,104.9' fill='none' stroke='%237a4523' stroke-opacity='0.16'/%3E%3Cpath d='M0,148.4 L50,153.2 L100,159.0 L150,164.5 L200,168.2 L250,169.2 L300,167.2 L350,162.7 L400,157.1 L450,151.7 L500,147.7 L550,145.9 L600,146.3 L650,148.1 L700,150.2 L750,151.6 L800,151.7 L850,150.2 L900,147.8 L950,145.3 L1000,143.7 L1050,143.6 L1100,145.2 L1150,147.9 L1200,150.8 L1250,152.9 L1300,153.5 L1350,152.3 L1400,149.8 L1450,147.2 L1500,145.5 L1550,145.8 L1600,148.4 V320 H0Z' fill='%237a4523' fill-opacity='0.045'/%3E%3Cpolyline points='0,148.4 50,153.2 100,159.0 150,164.5 200,168.2 250,169.2 300,167.2 350,162.7 400,157.1 450,151.7 500,147.7 550,145.9 600,146.3 650,148.1 700,150.2 750,151.6 800,151.7 850,150.2 900,147.8 950,145.3 1000,143.7 1050,143.6 1100,145.2 1150,147.9 1200,150.8 1250,152.9 1300,153.5 1350,152.3 1400,149.8 1450,147.2 1500,145.5 1550,145.8 1600,148.4' fill='none' stroke='%237a4523' stroke-opacity='0.16'/%3E%3Cpath d='M0,202.1 L50,204.4 L100,207.5 L150,210.4 L200,212.0 L250,211.8 L300,209.8 L350,206.4 L400,202.6 L450,199.3 L500,197.0 L550,195.8 L600,195.3 L650,194.8 L700,193.4 L750,190.7 L800,186.8 L850,182.4 L900,178.5 L950,176.5 L1000,177.0 L1050,180.5 L1100,186.3 L1150,193.5 L1200,200.5 L1250,206.0 L1300,209.0 L1350,209.4 L1400,207.6 L1450,204.9 L1500,202.5 L1550,201.4 L1600,202.1 V320 H0Z' fill='%237a4523' fill-opacity='0.045'/%3E%3Cpolyline points='0,202.1 50,204.4 100,207.5 150,210.4 200,212.0 250,211.8 300,209.8 350,206.4 400,202.6 450,199.3 500,197.0 550,195.8 600,195.3 650,194.8 700,193.4 750,190.7 800,186.8 850,182.4 900,178.5 950,176.5 1000,177.0 1050,180.5 1100,186.3 1150,193.5 1200,200.5 1250,206.0 1300,209.0 1350,209.4 1400,207.6 1450,204.9 1500,202.5 1550,201.4 1600,202.1' fill='none' stroke='%237a4523' stroke-opacity='0.16'/%3E%3Cpath d='M0,249.3 L50,251.2 L100,252.1 L150,252.4 L200,252.7 L250,253.4 L300,254.9 L350,257.2 L400,259.8 L450,261.6 L500,261.8 L550,259.6 L600,254.9 L650,248.1 L700,240.2 L750,232.6 L800,226.7 L850,223.3 L900,222.9 L950,225.0 L1000,228.9 L1050,233.2 L1100,237.0 L1150,239.4 L1200,240.2 L1250,240.0 L1300,239.3 L1350,238.9 L1400,239.5 L1450,241.3 L1500,243.8 L1550,246.8 L1600,249.3 V320 H0Z' fill='%237a4523' fill-opacity='0.045'/%3E%3Cpolyline points='0,249.3 50,251.2 100,252.1 150,252.4 200,252.7 250,253.4 300,254.9 350,257.2 400,259.8 450,261.6 500,261.8 550,259.6 600,254.9 650,248.1 700,240.2 750,232.6 800,226.7 850,223.3 900,222.9 950,225.0 1000,228.9 1050,233.2 1100,237.0 1150,239.4 1200,240.2 1250,240.0 1300,239.3 1350,238.9 1400,239.5 1450,241.3 1500,243.8 1550,246.8 1600,249.3' fill='none' stroke='%237a4523' stroke-opacity='0.16'/%3E%3Cpath d='M0,293.2 L50,295.8 L100,297.8 L150,299.4 L200,301.0 L250,302.8 L300,304.7 L350,306.1 L400,306.4 L450,304.8 L500,301.0 L550,295.3 L600,288.5 L650,281.8 L700,276.4 L750,273.5 L800,273.6 L850,276.4 L900,281.1 L950,286.4 L1000,290.7 L1050,293.0 L1100,292.9 L1150,290.6 L1200,286.9 L1250,283.0 L1300,280.1 L1350,278.9 L1400,279.8 L1450,282.4 L1500,286.0 L1550,289.8 L1600,293.2 V320 H0Z' fill='%237a4523' fill-opacity='0.045'/%3E%3Cpolyline points='0,293.2 50,295.8 100,297.8 150,299.4 200,301.0 250,302.8 300,304.7 350,306.1 400,306.4 450,304.8 500,301.0 550,295.3 600,288.5 650,281.8 700,276.4 750,273.5 800,273.6 850,276.4 900,281.1 950,286.4 1000,290.7 1050,293.0 1100,292.9 1150,290.6 1200,286.9 1250,283.0 1300,280.1 1350,278.9 1400,279.8 1450,282.4 1500,286.0 1550,289.8 1600,293.2' fill='none' stroke='%237a4523' stroke-opacity='0.16'/%3E%3C/svg%3E");
+
+  /* Console : tôle sablée, chaude */
+  --gb-body: #c2a173;
+  --gb-body-light: #e6cc9f;
+  --gb-body-shade: #85623a;
+  --gb-bezel: #2e2118;
+  --gb-dpad: #2a1d13;
+  --gb-dpad-light: #6a4c30;
+  --gb-btn: #b84b10;
+  --gb-btn-light: #f3a562;
+  --gb-btn-shade: #5e2204;
+  --gb-label: #1f0f05;
+  --gb-pill: #6e5235;
+  --dune-metal-clair: rgba(255, 248, 230, 0.13);
+  --dune-metal-sombre: rgba(80, 45, 15, 0.09);
+}
+
+/* ---------- Base ---------- */
+body.dune-theme {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+body.dune-theme section,
+body.dune-theme footer {
+  transition: background-color 0.6s ease;
+}
+body.dune-theme ::selection {
+  background-color: var(--accent);
+  color: var(--dune-sur-accent);
+}
+body.dune-theme :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+body.dune-theme::-webkit-scrollbar { width: 10px; }
+body.dune-theme::-webkit-scrollbar-track { background: var(--bg-secondary); }
+body.dune-theme::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border: 3px solid var(--bg-secondary);
+  border-radius: 0;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html:has(body.dune-theme) { scrollbar-color: #b9773a transparent; }
+}
+
+/* ---------- Couleur du texte sur l'épice ---------- */
+body.dune-theme [class~="bg-[var(--accent)]"][class~="text-white"],
+body.dune-theme [class~="bg-[var(--accent)]"] [class~="text-white"],
+body.dune-theme [class~="hover:bg-[var(--accent)]"][class~="hover:text-white"]:hover {
+  color: var(--dune-sur-accent);
+}
+body.dune-theme [role="alert"] { color: var(--dune-alerte); font-weight: 500; }
+
+/* ---------- Matière des sections : grain, strates, astre ---------- */
+body.dune-theme :is(section, footer) { --dune-fond: var(--bg-primary); }
+body.dune-theme section[class~="bg-[var(--bg-secondary)]"] { --dune-fond: var(--bg-secondary); }
+body.dune-theme section[id]:not(#home) {
+  position: relative;
+  /* Le premier dégradé efface le grain en haut : raccord invisible avec la crête de dune */
+  background-image: linear-gradient(var(--dune-fond), transparent 160px), var(--dune-grain), var(--dune-strates);
+  background-repeat: no-repeat, repeat, repeat-x;
+  background-position: 0 0, 0 0, 50% 100%;
+}
+/* Un astre immense se couche derrière la dune du bas */
+body.dune-theme section:is(#experience, #skills):not(#home) {
+  --dune-r: clamp(150px, 24vw, 330px);
+  --dune-disque: radial-gradient(circle at var(--dune-x) calc(100% - 40px),
+    var(--dune-astre) 0, var(--dune-astre) calc(var(--dune-r) - 2px),
+    var(--dune-astre-bord) calc(var(--dune-r) - 1px),
+    var(--dune-halo) calc(var(--dune-r) + 1px), transparent calc(var(--dune-r) * 1.9));
+  background-image: linear-gradient(var(--dune-fond), transparent 160px), var(--dune-grain), var(--dune-strates), var(--dune-disque);
+  background-repeat: no-repeat, repeat, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 50% 100%, 0 0;
+}
+body.dune-theme #experience { --dune-x: 84%; }
+body.dune-theme #skills { --dune-x: 14%; }
+body.dune-theme footer {
+  background-image: linear-gradient(var(--dune-fond), transparent), var(--dune-grain);
+}
+
+/* Séparateur (CreteDune.tsx) */
+
+.dune-crete {
+  --h: max(clamp(60px, 7.5vw, 110px), 4.2vw);
+  position: relative;
+  z-index: 1;
+  height: calc(var(--h) + 1px);
+  margin-top: calc(var(--h) * -1);
+  margin-bottom: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dune-crete svg { display: block; width: 100%; height: 100%; }
+.dune-crete path { transition: fill 0.6s ease; }
+
+/* ---------- Titres ---------- */
+body.dune-theme :is(h2, h3).font-heading {
+  font-family: var(--dune-police);
+  font-stretch: 125%;
+  font-style: normal;
+  font-weight: 250;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+body.dune-theme h2.font-heading {
+  font-size: clamp(1.625rem, 1rem + 2.7vw, 3.25rem);
+  line-height: 1.18;
+  letter-spacing: 0.17em;
+}
+body.dune-theme h3.font-heading {
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+}
+/* La barre sous le titre devient une crête de dune */
+body.dune-theme h2.font-heading + div {
+  width: min(260px, 70%);
+  height: 14px;
+  margin-top: 1.1rem;
+  border-radius: 0;
+  -webkit-mask: var(--dune-crete-titre) 0 0 / 100% 100% no-repeat;
+  mask: var(--dune-crete-titre) 0 0 / 100% 100% no-repeat;
+}
+
+/* Petites étiquettes : même famille, plus grasse pour rester lisible */
+body.dune-theme .font-mono {
+  font-family: var(--dune-police);
+  font-stretch: 125%;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+body.dune-theme .font-mono.text-sm { font-size: 0.8125rem; }
+body.dune-theme :is(h3, h4):not(.font-heading, .font-mono) { font-family: var(--font-sans); }
+body.dune-theme :is(h3, h4).text-xs,
+body.dune-theme .gb-coque .font-heading {
+  font-family: var(--dune-police);
+  font-stretch: 115%;
+}
+body.dune-theme :is(h3.text-xl, h3.text-3xl, h4.text-2xl, h4.text-xl) {
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+/* ---------- Accueil ---------- */
+body.dune-theme #home h1 {
+  width: 0;
+  min-width: 100%;
+  margin-bottom: 1.75rem;
+  font-family: var(--dune-police);
+  font-stretch: 125%;
+  font-weight: 300;
+  font-size: calc((100vw - 3rem) / 7.15);
+  line-height: 1.12;
+  letter-spacing: 0.44em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, var(--dune-titre-haut) 20%, var(--dune-titre-bas)) 0 0 / 100% 1.12em;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.dune-theme #home h1 > span {
+  color: transparent;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+body.dune-theme #home h1 ::selection { color: var(--dune-sur-accent); }
+/* La présentation doit se lire d'un coup d'œil, même sur le sable */
+body.dune-theme #home p { font-weight: 500; color: var(--text-primary); }
+body.dune-theme #home p > span { font-weight: 700; color: var(--accent); }
+/* La photo garde ses vraies couleurs : pas de voile épice */
+body.dune-theme #home .border-4 > .mix-blend-color { display: none; }
+
+@media (min-width: 768px) {
+  /* Le nom prend toute la largeur ; portrait et texte passent dessous */
+  body.dune-theme #home div:has(> div > h1) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    justify-items: start;
+    align-items: start;
+    column-gap: 3rem;
+    row-gap: 0;
+    max-width: max(1240px, 62vw);
+  }
+  body.dune-theme #home div:has(> h1) { display: contents; }
+  body.dune-theme #home div:has(> h1) > * { grid-column: 2; }
+  body.dune-theme #home div:has(> h1) > :is(h1, h2) { grid-column: 1 / -1; }
+  body.dune-theme #home div:has(+ div > h1) { grid-column: 1; grid-row: 3 / span 4; }
+  body.dune-theme #home h1 {
+    margin-bottom: 2.5rem;
+    font-size: calc(min(100vw - 3rem, max(1240px, 62vw)) / 13.15);
+    font-weight: 250;
+    letter-spacing: 0.12em;
+  }
+  body.dune-theme #home h1 > span { display: inline; }
+}
+
+/* Portrait : une stèle */
+body.dune-theme #home .border-4 {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 0 7px var(--bg-primary), 0 0 0 8px var(--border-color), var(--dune-portee);
+  opacity: 1;
+}
+
+/* ---------- Blocs de pierre ---------- */
+body.dune-theme section :is(.rounded-3xl, .rounded-2xl, .rounded-lg, .rounded-md, [class~="rounded-[2.5rem]"], .rounded-full[class*="px-"]),
+body.dune-theme nav :is(.rounded-full[class*="px-"], .rounded-full.p-2, .rounded-lg),
+body.dune-theme button[aria-label="Retour au sommet"] {
+  border-radius: 3px;
+}
+@supports (corner-shape: bevel) {
+  body.dune-theme section :is(.rounded-3xl, [class~="rounded-[2.5rem]"], #_) { border-radius: 20px 5px; corner-shape: bevel; }
+  body.dune-theme section :is(.rounded-2xl, .rounded-full[class*="px-"], #_),
+  body.dune-theme nav :is(.rounded-full[class*="px-"], .rounded-full.p-2),
+  body.dune-theme button[aria-label="Retour au sommet"] { border-radius: 9px 3px; corner-shape: bevel; }
+}
+
+body.dune-theme section :is(.rounded-3xl, [class~="rounded-[2.5rem]"]) {
+  position: relative;
+  background-image: var(--dune-pierre), var(--dune-grain);
+  box-shadow: var(--dune-portee);
+}
+/* Biseau : arêtes éclairées en haut à gauche, dans l'ombre en bas à droite */
+body.dune-theme section :is(.rounded-3xl, [class~="rounded-[2.5rem]"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 1px 1px 0 var(--dune-arete),
+    inset -1px -3px 0 var(--dune-arete-ombre);
+}
+body.dune-theme section :is(.rounded-3xl, [class~="rounded-[2.5rem]"]):hover {
+  box-shadow: var(--dune-lueur);
+}
+/* L'existant rend la carte presque transparente au survol : la pierre reste pleine */
+body.dune-theme section [class~="bg-[var(--bg-secondary)]"].rounded-3xl:hover { background-color: var(--bg-secondary); }
+body.dune-theme section [class~="bg-[var(--bg-primary)]"]:is(.rounded-3xl, [class~="rounded-[2.5rem]"]):hover { background-color: var(--bg-primary); }
+
+/* ---------- Boutons ---------- */
+body.dune-theme :is(a, button)[class~="bg-[var(--accent)]"] {
+  background-image: var(--dune-epice);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.45), inset 0 -2px 0 rgba(60, 20, 0, 0.3), var(--dune-portee);
+}
+body.dune-theme :is(a, button)[class~="bg-[var(--accent)]"]:hover {
+  filter: brightness(1.07);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.45), inset 0 -2px 0 rgba(60, 20, 0, 0.3), var(--dune-lueur);
+}
+body.dune-theme :is(a, button)[class*="shadow-purple-500"]:not([class~="bg-[var(--accent)]"]) { box-shadow: none; }
+/* Les deux grands boutons de l'accueil : moins d'élan, plus de poids */
+body.dune-theme #home a.rounded-full { font-weight: 600; letter-spacing: 0.03em; }
+body.dune-theme #home a.rounded-full:hover { scale: 1.02; }
+body.dune-theme #home a.rounded-full.bg-transparent:not(:hover) {
+  background-color: color-mix(in srgb, var(--bg-primary) 60%, transparent);
+}
+body.dune-theme button[aria-label="Retour au sommet"].opacity-40 { opacity: 0.85; }
+
+/* ---------- Navigation ---------- */
+body.dune-theme nav > div:first-child > a,
+body.dune-theme nav div.hidden > a {
+  font-family: var(--dune-police);
+  font-stretch: 125%;
+}
+body.dune-theme nav > div:first-child > a { font-weight: 300; letter-spacing: 0.2em; }
+body.dune-theme nav div.hidden > a.text-sm {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+body.dune-theme nav div.hidden > a.text-sm:not(:hover) { color: var(--text-primary); }
+body.dune-theme nav nav a:hover { background-color: var(--bg-secondary) !important; }
+/* Le panneau mobile fermé ne laisse plus son ombre dépasser au bord droit */
+body.dune-theme nav > .translate-x-full { box-shadow: none; }
+@media (max-width: 1023px) {
+  body.dune-theme nav div.hidden { gap: 1.1rem; }
+  body.dune-theme nav div.hidden > a.text-sm { font-size: 0.625rem; letter-spacing: 0.04em; font-stretch: 105%; }
+}
+
+/* ---------- Parcours : jalons de pierre sur une piste ---------- */
+body.dune-theme #experience .w-5.h-5 {
+  border-radius: 2px;
+  border-color: var(--accent);
+  rotate: 45deg;
+  scale: 0.8;
+}
+body.dune-theme #experience .border-l-2 { border-left: 2px dotted color-mix(in srgb, var(--accent) 60%, transparent); }
+body.dune-theme #experience .italic { font-style: normal; }
+
+/* ---------- Compétences ---------- */
+body.dune-theme #skills [class~="text-[10px]"] {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+body.dune-theme #skills [class~="text-[10px]"]:hover { background-color: var(--accent); }
+
+/* ---------- Passions : photos virées au sable, texte toujours lisible ---------- */
+body.dune-theme #about .bg-cover { filter: sepia(0.75) saturate(1.1) contrast(0.95); opacity: 0.3; }
+body.dune-theme #about .text-3xl { filter: grayscale(1) sepia(0.55); }
+@media (min-width: 768px) {
+  body.dune-theme #about .group:not(:hover) .bg-cover { opacity: 0.12; }
+}
+body.dune-theme #about .bg-gradient-to-t {
+  opacity: 1;
+  background-image: linear-gradient(to top, var(--bg-secondary) 12%, color-mix(in srgb, var(--bg-secondary) 45%, transparent));
+}
+body.dune-theme #about h4 + p { color: var(--text-primary); }
+
+/* ---------- Formulaire : champs creusés dans la pierre ---------- */
+body.dune-theme :is(input, textarea) {
+  box-shadow: var(--dune-creux);
+  border-color: color-mix(in srgb, var(--text-secondary) 75%, transparent);
+}
+body.dune-theme :is(input, textarea)::placeholder { color: var(--text-secondary); opacity: 1; }
+body.dune-theme :is(input, textarea):focus-visible { outline-offset: 1px; }
+
+@media (max-width: 767px) {
+  body.dune-theme #contact a[href^="mailto"] { font-size: 0.875rem; }
+}
+
+/* ---------- Console : métal brossé, sable et rivets ---------- */
+body.dune-theme .gb-coque {
+  border-radius: 8px 8px 56px 8px;
+  background:
+    radial-gradient(circle at 14px 14px, var(--gb-body-shade) 0 3px, var(--gb-body-light) 3.4px 4.2px, transparent 4.8px),
+    radial-gradient(circle at calc(100% - 14px) 14px, var(--gb-body-shade) 0 3px, var(--gb-body-light) 3.4px 4.2px, transparent 4.8px),
+    radial-gradient(circle at 14px calc(100% - 14px), var(--gb-body-shade) 0 3px, var(--gb-body-light) 3.4px 4.2px, transparent 4.8px),
+    var(--dune-grain),
+    repeating-linear-gradient(90deg, var(--dune-metal-clair) 0 1px, transparent 1px 3px, var(--dune-metal-sombre) 3px 4px, transparent 4px 7px),
+    linear-gradient(160deg, var(--gb-body-light) 0%, var(--gb-body) 38%, var(--gb-body) 72%, var(--gb-body-shade) 100%);
+  box-shadow:
+    inset 1px 2px 0 rgba(255, 240, 210, 0.4),
+    inset -3px -4px 0 rgba(0, 0, 0, 0.28),
+    0 34px 50px -26px rgba(30, 12, 0, 0.75);
+}
+@supports (corner-shape: bevel) {
+  body.dune-theme .gb-coque { corner-shape: bevel; border-radius: 16px 16px 60px 16px; }
+}
+body.dune-theme .gb-coque [class~="bg-[var(--gb-bezel)]"] { border-radius: 4px 4px 26px 4px; }
+body.dune-theme .gb-coque [class*="text-white/"] { color: #d8c3a0; }
+body.dune-theme .gb-coque [class~="bg-black/10"] { background-color: rgba(255, 236, 200, 0.08); }
+body.dune-theme #projects kbd { flex-shrink: 0; white-space: nowrap; }
+body.dune-theme .gb-led {
+  background: radial-gradient(circle at 40% 35%, #ffe3b0, #e98a2e 55%, #7c3507);
+  box-shadow: 0 0 8px 2px rgba(233, 138, 46, 0.65);
+}
+body.dune-theme .gb-scanlines {
+  background:
+    linear-gradient(rgba(233, 160, 80, 0.12), rgba(233, 160, 80, 0.12)),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dune-theme,
+  body.dune-theme section,
+  body.dune-theme footer,
+  .dune-crete path { transition: none; }
+}
+@media (forced-colors: active) {
+  body.dune-theme #home h1,
+  body.dune-theme #home h1 > span { color: CanvasText; background: none; }
+}
+
+html:has(body.dune-theme)::view-transition-old(root), html:has(body.dune-theme)::view-transition-new(root) { animation-duration: .5s; }
+
+/* Le temps de la bascule, les couleurs changent d'un coup (voir useModeDune) */
+body.dune-bascule, body.dune-bascule *, body.dune-bascule *::before, body.dune-bascule *::after { transition: none !important; }

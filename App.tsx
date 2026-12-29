@@ -1,20 +1,36 @@
 
 import React, { useState, useEffect, CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import Navbar from './components/Navbar';
 import Viewfinder from './components/Viewfinder';
 import ProjectCard from './components/ProjectCard';
 import GameBoyProjets from './components/GameBoyProjets';
+import { useModeDune } from './components/dune/useModeDune';
+import { EMBLEMES } from './components/dune/Emblemes';
+import { TEXTES_DUNE, SectionDune } from './components/dune/textes';
 import { RECHERCHE, EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS, OUTIL_OPEN_SOURCE } from './constants';
 
-const SectionHeader = ({ subtitle, title }: { subtitle: string, title: string }) => (
-  <div className="mb-12 text-left">
-    <h3 className="text-[var(--accent)] font-mono text-xs uppercase tracking-[0.3em] mb-2 font-bold">{subtitle}</h3>
-    <h2 className="text-4xl md:text-5xl font-heading font-black italic tracking-tighter uppercase leading-none text-[var(--text-primary)]">
-      {title}
-    </h2>
-    <div className="w-12 h-1 bg-[var(--accent)] mt-4 rounded-full"></div>
-  </div>
-);
+interface SectionHeaderProps {
+  subtitle: string;
+  title: string;
+  /** Section correspondante en mode Dune ; absente en mode normal */
+  dune?: SectionDune | false;
+}
+
+const SectionHeader = ({ subtitle, title, dune }: SectionHeaderProps) => {
+  const texte = dune ? TEXTES_DUNE.sections[dune] : null;
+  const Embleme = texte && EMBLEMES[texte.embleme];
+  return (
+    <div className="mb-12 text-left">
+      {Embleme && <span className="block text-[var(--accent)]"><Embleme className="w-12 h-12 mb-4" /></span>}
+      <h3 className="text-[var(--accent)] font-mono text-xs uppercase tracking-[0.3em] mb-2 font-bold">{texte?.sousTitre ?? subtitle}</h3>
+      <h2 className="text-4xl md:text-5xl font-heading font-black italic tracking-tighter uppercase leading-none text-[var(--text-primary)]">
+        {texte?.titre ?? title}
+      </h2>
+      <div className="w-12 h-1 bg-[var(--accent)] mt-4 rounded-full"></div>
+    </div>
+  );
+};
 
 const App: React.FC = () => {
   const [isLightMode, setIsLightMode] = useState(true);
@@ -22,9 +38,19 @@ const App: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const dune = useModeDune();
+  const Arrakis = dune.actif ? dune.univers : null;
 
   const toggleTheme = () => {
-    setIsLightMode(!isLightMode);
+    const changer = () => setIsLightMode(!isLightMode);
+    // En mode Dune, le navigateur fond deux images de la page au lieu de recolorer 500 éléments à chaque image
+    if (!dune.actif || !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      changer();
+      return;
+    }
+    const { classList } = document.body;
+    classList.add('dune-bascule');
+    document.startViewTransition(() => flushSync(changer)).finished.finally(() => classList.remove('dune-bascule'));
   };
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -107,8 +133,28 @@ const App: React.FC = () => {
   const sectionInner = "max-w-5xl mx-auto";
   return (
     <div className="relative overflow-x-hidden theme-transition selection:bg-[var(--accent)] selection:text-white">
-      <Navbar isLightMode={isLightMode} toggleTheme={toggleTheme} isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+      <Navbar isLightMode={isLightMode} toggleTheme={toggleTheme} isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} modeDune={dune.actif} onBasculeDune={dune.basculer} sonActif={dune.sonActif} onBasculeSon={dune.basculerSon} />
       <Viewfinder />
+      {dune.univers && dune.transition && (
+        <dune.univers.TransitionVer
+          key={dune.transition}
+          sens={dune.transition}
+          onBascule={dune.onBascule}
+          onFin={dune.onFinTransition}
+        />
+      )}
+      {Arrakis && (
+        <>
+          {!isMenuOpen && (
+            <div data-sans-son>
+              <Arrakis.Marteleur onAppelVer={dune.appelerVer} verActif={dune.verActif} />
+              <Arrakis.EauDeVie jour={isLightMode} />
+            </div>
+          )}
+          {dune.verActif && <Arrakis.SurgissementVer jour={isLightMode} onFin={dune.onFinVer} />}
+          {dune.stele && <Arrakis.Stele onFermer={dune.fermerStele} />}
+        </>
+      )}
 
       {/* Contenu principal avec blur optionnel */}
       <div className={`transition-all duration-300 ${isMenuOpen ? 'blur-sm pointer-events-none' : ''}`}>
@@ -125,6 +171,7 @@ const App: React.FC = () => {
 
         {/* portrait Section */}
         <section id="home" className="min-h-screen flex items-center justify-center relative px-6 py-20 bg-gradient-to-b from-[var(--bg-primary)] to-[var(--bg-secondary)]">
+          {Arrakis && <Arrakis.DesertArrakis jour={isLightMode} />}
           <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: `radial-gradient(circle at center, var(--accent) 0%, transparent 70%)` }}></div>
           <div className={`${sectionInner} flex flex-col md:flex-row items-center gap-7 md:gap-12 z-10 w-full`}>
           <div className="w-36 h-36 md:w-64 md:h-64 rounded-2xl overflow-hidden border-4 border-[var(--accent)] opacity-95 shadow-2xl relative group shrink-0">
@@ -167,13 +214,14 @@ const App: React.FC = () => {
       </section>
 
       {/* Projects */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-primary)" />}
       <section id="projects" className="py-24 px-6 bg-[var(--bg-primary)]">
         <div className={sectionInner}>
-          <SectionHeader subtitle="Réalisations" title="Projets" />
+          <SectionHeader subtitle="Réalisations" title="Projets" dune={dune.actif && "projects"} />
           <p className="-mt-6 mb-10 max-w-2xl text-lg font-light leading-relaxed text-[var(--text-secondary)]">
             Des projets personnels, du pipeline de données au globe 3D : chacun part d'un problème concret.
           </p>
-          <GameBoyProjets projets={PROJECTS} onToggleTheme={toggleTheme} />
+          {Arrakis ? <Arrakis.ProjecteurDune projets={PROJECTS} /> : <GameBoyProjets projets={PROJECTS} onToggleTheme={toggleTheme} />}
 
           <h3 className="mt-24 mb-8 font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             Tous les projets en détail
@@ -203,9 +251,10 @@ const App: React.FC = () => {
       </section>
 
       {/* Experience Section */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-secondary)" inverse />}
       <section id="experience" className="py-24 px-6 bg-[var(--bg-secondary)]">
         <div className={sectionInner}>
-          <SectionHeader subtitle="Expériences" title="Parcours Pro" />
+          <SectionHeader subtitle="Expériences" title="Parcours Pro" dune={dune.actif && "experience"} />
           <div className="relative border-l-2 border-[var(--border-color)] ml-3">
             {EXPERIENCES.map((exp, idx) => (
               <div key={idx} className="relative pl-12 pr-6 py-8 transition-all duration-300 group">
@@ -232,9 +281,10 @@ const App: React.FC = () => {
       </section>
 
       {/* Education Section */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-primary)" />}
       <section id="education" className="py-24 px-6 bg-[var(--bg-primary)]">
         <div className={sectionInner}>
-          <SectionHeader subtitle="Formation" title="Diplômes" />
+          <SectionHeader subtitle="Formation" title="Diplômes" dune={dune.actif && "education"} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {EDUCATION.map((edu, idx) => (
               <div key={idx} className={`bg-[var(--bg-secondary)] p-10 rounded-3xl border border-[var(--border-color)] group relative overflow-hidden ${cardHoverStyles}`}>
@@ -253,9 +303,10 @@ const App: React.FC = () => {
       </section>
 
       {/* Skills Grid */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-secondary)" inverse />}
       <section id="skills" className="py-24 px-6 bg-[var(--bg-secondary)]">
         <div className={sectionInner}>
-          <SectionHeader subtitle="Expertise" title="Compétences" />
+          <SectionHeader subtitle="Expertise" title="Compétences" dune={dune.actif && "skills"} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {SKILL_GROUPS.map((group, idx) => (
               <div key={idx} className={`bg-[var(--bg-primary)] p-8 rounded-3xl border border-[var(--border-color)] group shadow-sm flex flex-col h-full ${cardHoverStyles}`}>
@@ -274,9 +325,10 @@ const App: React.FC = () => {
       </section>
 
       {/* About Section */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-primary)" />}
       <section id="about" className="py-24 px-6 bg-[var(--bg-primary)]">
         <div className={sectionInner}>
-          <SectionHeader subtitle="Profil" title="Passions & Atouts" />
+          <SectionHeader subtitle="Profil" title="Passions & Atouts" dune={dune.actif && "about"} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6 text-[var(--text-secondary)] leading-relaxed text-lg font-light">
               <p>
@@ -308,9 +360,10 @@ const App: React.FC = () => {
       </section>
 
       {/* Contact Section */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-secondary)" inverse />}
       <section id="contact" className="py-24 px-6 bg-[var(--bg-secondary)]">
         <div className={sectionInner}>
-          <SectionHeader subtitle="Contact" title="Me contacter" />
+          <SectionHeader subtitle="Contact" title="Me contacter" dune={dune.actif && "contact"} />
           <div className={`grid grid-cols-1 lg:grid-cols-12 gap-12 bg-[var(--bg-primary)] p-8 md:p-12 rounded-[2.5rem] border border-[var(--border-color)] shadow-2xl ${cardHoverStyles}`}>
             <div className="lg:col-span-5 space-y-10">
               <p className="text-[var(--text-secondary)] text-lg leading-relaxed font-light">
@@ -382,6 +435,7 @@ const App: React.FC = () => {
       </section>
 
       {/* Footer */}
+      {Arrakis && <Arrakis.CreteDune couleur="var(--bg-primary)" />}
       <footer className="py-12 px-6 border-t border-[var(--border-color)] bg-[var(--bg-primary)]">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-[var(--text-secondary)] text-sm font-medium uppercase tracking-widest">
