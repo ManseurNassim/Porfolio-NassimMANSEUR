@@ -18,12 +18,17 @@ const ATTENTE_MAX = 4000;
 const ATTENTE_DESERT = 1800;
 /** Écran couvert après la bascule, le temps que la page neuve se peigne : au plus (ms). */
 const COUVERT_MAX = 1300;
+/** Entrée : la lumière au bout du tunnel prend le relais du ver à cet instant de l'animation (s)... */
+const RELAIS = 1.94;
+/** ...et grandit au moins ce temps avant de s'ouvrir sur le désert (ms). */
+const LUMIERE_MIN = 520;
 /** Le clic qui a lancé la transition ne doit pas la passer (ms). */
 const GARDE_CLIC = 350;
 
 export default function TransitionVer({ sens, onBascule, onFin }: Props) {
   const conteneurRef = useRef<HTMLDivElement>(null);
   const voileRef = useRef<HTMLDivElement>(null);
+  const tunnelRef = useRef<HTMLDivElement>(null);
   const rappels = useRef({ onBascule, onFin });
   const faits = useRef({ bascule: false, fin: false });
 
@@ -34,7 +39,8 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
   useEffect(() => {
     const conteneur = conteneurRef.current;
     const voile = voileRef.current;
-    if (!conteneur || !voile) return;
+    const tunnel = tunnelRef.current;
+    if (!conteneur || !voile || !tunnel) return;
 
     const reperes = sens === 'entree' ? ENTREE : SORTIE;
     const jour = document.body.classList.contains('light-theme');
@@ -44,6 +50,7 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
     let moteur: Moteur | null = null;
     const minuteurs: number[] = [];
     const secousses: Animation[] = [];
+    const lumieres: Animation[] = [];
     const debut = performance.now();
 
     const plusTard = (action: () => void, ms: number) => {
@@ -85,6 +92,31 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
         // laisse le temps au nouvel univers de se peindre sous le voile
         plusTard(decouvrir, 90);
       }, aller + 40);
+    };
+
+    /**
+     * Fin de l'entrée. Ces animations (transform, opacity) sont jouées par le navigateur hors du fil de la page :
+     * elles restent fluides même pendant que le nouvel univers s'installe, là où un dessin image par image se figerait.
+     */
+    const allumer = () => {
+      const [fond, anneaux, lueur] = tunnel.children;
+      const garder = { fill: 'forwards' } as const;
+      lumieres.push(
+        fond.animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out', ...garder }),
+        anneaux.animate({ opacity: [0, 1], transform: ['scale(1)', 'scale(2.6)'] }, { duration: COUVERT_MAX + 500, ...garder }),
+        lueur.animate({ opacity: [0, 1, 1], transform: ['scale(.06)', 'scale(.2)', 'scale(1)'], offset: [0, 0.12, 1] }, { duration: COUVERT_MAX + 500, ...garder }),
+      );
+    };
+    const ouvrir = () => {
+      if (!vivant || repli) return;
+      repli = true;
+      cancelAnimationFrame(raf);
+      performance.mark('dune-decouvre');
+      lumieres.push(
+        tunnel.children[3].animate({ opacity: [0, 1] }, { duration: 260, easing: 'ease-in', fill: 'forwards' }),
+        conteneur.animate({ opacity: [1, 0] }, { duration: 620, delay: 260, easing: 'ease-in-out', fill: 'forwards' }),
+      );
+      plusTard(finir, 900);
     };
 
     const passer = () => voiler(140, 260);
@@ -165,8 +197,11 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
             // jusqu'à ce que la page soit redevenue fluide. Rien ne se voit.
             fluides = duree < 24 ? fluides + 1 : 0;
             if (fluides < 6 && maintenant - couvertDepuis < COUVERT_MAX) return;
+            if (sens === 'entree') {
+              if (maintenant - couvertDepuis >= LUMIERE_MIN) ouvrir();
+              return;
+            }
             couvertDepuis = 0;
-            performance.mark('dune-decouvre');
           }
           m.surveiller(duree);
           temps += Math.min(PAS_MAX, duree / 1000);
@@ -178,9 +213,15 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
             return;
           }
           m.dessiner(temps, jour);
+          if (sens === 'entree' && temps >= RELAIS && !lumieres.length) allumer();
           if (temps >= reperes.bascule && !faits.current.bascule) {
             basculer();
             couvertDepuis = maintenant;
+            if (sens === 'entree') {
+              // Le ver est caché : la carte graphique n'a plus que le désert à calculer
+              m.detruire();
+              moteur = null;
+            }
           }
         };
         raf = requestAnimationFrame(boucle);
@@ -194,6 +235,7 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
       cancelAnimationFrame(raf);
       minuteurs.forEach((id) => clearTimeout(id));
       secousses.forEach((s) => s.cancel());
+      lumieres.forEach((l) => l.cancel());
       window.removeEventListener('keydown', surTouche, true);
       conteneur.removeEventListener('click', surClic);
       conteneur.removeEventListener('wheel', bloquer);
@@ -218,6 +260,17 @@ export default function TransitionVer({ sens, onBascule, onFin }: Props) {
         className="absolute inset-0"
         style={{ zIndex: 1, opacity: 0, background: 'radial-gradient(120% 90% at 50% 45%, #7a4523, #3a2114 78%)' }}
       />
+      <div ref={tunnelRef}>
+        {[
+          '#0c0603',
+          'repeating-radial-gradient(circle at 50% 50%, rgba(196,128,70,0) 0 5vmax, rgba(196,128,70,.11) 7vmax, rgba(196,128,70,0) 9vmax)',
+          'radial-gradient(closest-side, #fff1d6 0, #f3cf97 18%, rgba(206,134,70,.5) 44%, rgba(160,92,44,.16) 72%, rgba(140,76,34,0) 100%)',
+          '#f3dcb4',
+        ].map((fond, i) => (
+          // La lueur déborde de l'écran : son cadre ne doit jamais couper le halo
+          <div key={fond} className="absolute" style={{ inset: i === 2 ? 'calc(50% - 90vmax)' : 0, zIndex: 2, opacity: 0, background: fond, willChange: 'transform, opacity' }} />
+        ))}
+      </div>
     </div>
   );
 }

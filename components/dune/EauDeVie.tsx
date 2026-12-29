@@ -307,8 +307,7 @@ const VisionPleinEcran = ({ jour, fermer }: { jour: boolean; fermer: (cible?: st
         .vis-pas[data-vu="true"] { opacity: 1; transform: none; filter: none; }
         @media (max-width: 767px) {
           .vis-contenu { padding: 45svh 20px 12svh; }
-          .vis-titre { font-size: clamp(3rem, 16.500vw, 4.6rem); }
-          .vis-titre span { display: block; }
+          .vis-titre { font-size: clamp(2rem, 11vw, 4.6rem); }
           .vis-actions { width: 100%; max-width: 320px; flex-direction: column; }
         }
         @media (max-height: 620px) {
@@ -326,15 +325,15 @@ const VisionPleinEcran = ({ jour, fermer }: { jour: boolean; fermer: (cible?: st
       <canvas ref={toile} aria-hidden="true" />
       <div className="vis-contenu">
         <p id="vis-phrase" className="vis-phrase vis-pas" data-vu={etape >= 2}>
-          Mille futurs se ramifient sous le sable. Un seul mène au développeur que vous cherchez.
+          Mille chemins se croisent sous le sable. Celui-ci mène jusqu'à moi.
         </p>
         <h2 id="vis-titre" className="vis-titre vis-pas" data-vu={etape >= 3}>
-          <span>Lisan</span> <span>al-Gaib</span>
+          Enchanté
         </h2>
-        <p className="vis-nom vis-pas" data-vu={etape >= 3}>Nassim Manseur cherche un {RECHERCHE.poste}.</p>
+        <p className="vis-nom vis-pas" data-vu={etape >= 3}>Je m'appelle Nassim et je cherche un {RECHERCHE.poste}.</p>
         <div className="vis-actions vis-pas" data-vu={pret}>
-          <a className="vis-a1" href="#projects" onClick={action('#projects')}>Voir ses projets</a>
-          <a className="vis-a2" href="#contact" onClick={action('#contact')}>Le contacter</a>
+          <a className="vis-a1" href="#projects" onClick={action('#projects')}>Voir mes projets</a>
+          <a className="vis-a2" href="#contact" onClick={action('#contact')}>Me contacter</a>
         </div>
       </div>
       <button
