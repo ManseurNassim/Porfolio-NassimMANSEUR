@@ -8,7 +8,7 @@ import GameBoyProjets from './components/GameBoyProjets';
 import { useModeDune } from './components/dune/useModeDune';
 import { EMBLEMES } from './components/dune/Emblemes';
 import { TEXTES_DUNE, SectionDune } from './components/dune/textes';
-import { RECHERCHE, EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS, OUTIL_OPEN_SOURCE } from './constants';
+import { RECHERCHE, EXPERIENCES, SKILL_GROUPS, PROJECTS, EDUCATION, IMAGES, CV_URL, LINKS } from './constants';
 
 interface SectionHeaderProps {
   subtitle: string;
@@ -231,22 +231,6 @@ const App: React.FC = () => {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
-
-          <a
-            href={OUTIL_OPEN_SOURCE.lien}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`group mt-6 lg:mt-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-10 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 md:p-7 shadow-xl ${cardHoverStyles}`}
-          >
-            <div className="flex-1">
-              <span className="block text-[var(--accent)] font-mono text-[11px] font-bold uppercase tracking-widest mb-1.5">{OUTIL_OPEN_SOURCE.categorie}</span>
-              <h3 className="text-xl md:text-2xl font-bold tracking-tight text-[var(--text-primary)] mb-2">{OUTIL_OPEN_SOURCE.titre}</h3>
-              <p className="text-[var(--text-secondary)] leading-relaxed">{OUTIL_OPEN_SOURCE.description}</p>
-            </div>
-            <span className="shrink-0 self-start md:self-center px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border border-[var(--border-color)] text-[var(--text-primary)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
-              Voir sur GitHub
-            </span>
-          </a>
         </div>
       </section>
 

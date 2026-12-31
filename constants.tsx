@@ -117,14 +117,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
   }
 ];
 
-// Outil sans interface à filmer : présenté dans un encadré sous les projets
-export const OUTIL_OPEN_SOURCE = {
-  titre: "Blind Redesign",
-  categorie: "Outil open source pour Claude Code · 2026",
-  description: "« Si je recommençais ce projet aujourd'hui, je ferais pareil ? » L'outil fait reconcevoir un projet par une IA qui n'a pas vu le code, compare avec l'existant et ne propose un changement que s'il est prouvé.",
-  lien: "https://github.com/ManseurNassim/blind-redesign"
-};
-
 export const PROJECTS: Project[] = [
   {
     id: 1,
